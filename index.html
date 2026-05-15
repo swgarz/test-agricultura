@@ -384,51 +384,144 @@
   /* Cabecera del reporte: solo visible al imprimir */
   .reporte-meta { display: none; }
 
+  @page { size: A4; margin: 1.6cm 1.4cm; }
+
   @media print {
-    body { background: #fff; padding: 0; font-size: 11pt; color: #000; }
-    .contenedor { max-width: 100%; padding: 0; }
-    .cabecera { margin-bottom: 10px; padding: 0; }
-    .logo { width: 38px; height: 38px; filter: none; }
-    .marca { font-size: 13pt; }
-    .marca-sub { font-size: 9pt; }
+    body {
+      background: #fff;
+      padding: 0;
+      margin: 0;
+      font-size: 10.5pt;
+      color: #000;
+      line-height: 1.5;
+    }
+    .contenedor { max-width: 100%; padding: 0; margin: 0; }
 
-    /* Ocultar todo lo que no es el reporte */
-    #intro, #quiz, .pie, .controles, .descargo { display: none !important; }
+    /* Ocultar lo que no va al reporte (resto y aviso son redundantes con el gráfico) */
+    .cabecera, #intro, #quiz, .pie, .controles, .descargo,
+    .seccion-resto, .confeti-cont { display: none !important; }
 
-    /* Mostrar metadata del reporte */
+    /* Forzar colores en todos los elementos con fondo */
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Encabezado del reporte (sustituye a la cabecera de pantalla) */
     .reporte-meta {
       display: block;
-      font-size: 10pt;
-      color: #333;
+      font-size: 9.5pt;
+      color: #444;
+      margin: 0 0 16px;
+      padding: 0 0 10px;
+      border-bottom: 2px solid #3B6D11;
+      overflow: hidden;
+    }
+    .reporte-meta strong {
+      display: block;
+      color: #3B6D11;
+      font-size: 14pt;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .reporte-meta .reporte-fecha { float: right; color: #777; font-size: 9pt; }
+
+    /* Hoja 1: intro de resultados */
+    .res-intro {
+      background: #EAF3DE;
+      padding: 14px 16px;
+      border-radius: 8px;
       margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #ccc;
+      page-break-inside: avoid;
     }
-    .reporte-meta strong { color: #000; }
-    .reporte-meta .reporte-fecha { float: right; color: #666; }
+    .res-intro h2 { font-size: 14pt; margin-bottom: 4px; color: #3B6D11; }
+    .res-intro p { font-size: 9.5pt; line-height: 1.5; color: #444; }
 
-    /* Preservar colores de barras y fondos */
-    .res-intro, .grafico, .carrera, .barra-pista, .barra-relleno,
-    .otra-fila, .tsu-caja, .link-conv, .badge, .aviso-links {
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+    /* Hoja 1: gráfico comparativo */
+    .grafico {
+      background: #fff;
+      border: 1px solid #d8dccd;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+      box-shadow: none !important;
     }
-    .grafico, .carrera, .tarjeta, .res-intro { box-shadow: none !important; }
-    .carrera, .grafico, .res-intro { page-break-inside: avoid; }
-    .seccion-titulo { page-break-after: avoid; }
+    .grafico-titulo { font-size: 8.5pt; margin-bottom: 12px; }
+    .barra-item { margin-bottom: 9px; }
+    .barra-cabeza { margin-bottom: 3px; }
+    .barra-nombre { font-size: 10pt; }
+    .barra-valor { font-size: 9.5pt; }
+    .barra-pista { height: 10px; }
 
-    /* Enlaces: mostrar URL al lado para que sirvan en papel */
-    .link-conv { padding: 6px 8px; }
-    .link-conv .flecha { display: none; }
-    .link-conv::after {
-      content: " — " attr(href);
+    .seccion-titulo {
       font-size: 9pt;
-      color: #555;
-      word-break: break-all;
-      margin-left: 4px;
+      margin: 6px 0 8px;
+      page-break-after: avoid;
     }
+
+    /* Cada carrera top en su propia hoja (hojas 2 y 3) */
+    .carrera.uno, .carrera.dos {
+      page-break-before: always;
+      page-break-inside: avoid;
+    }
+    .carrera {
+      border-width: 1.5px !important;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 0 0 12px;
+      box-shadow: none !important;
+    }
+    .carrera-cabeza { margin-bottom: 4px; gap: 10px; }
+    .carrera-icono { font-size: 22pt; }
+    .carrera-nombre { font-size: 13pt; }
+    .badge { font-size: 8.5pt; padding: 3px 8px; }
+    .carrera-frase { font-size: 9.5pt; margin-bottom: 10px; }
+    .carrera-desc { font-size: 10pt; margin-bottom: 12px; line-height: 1.5; }
+
+    .sub-bloque { margin-bottom: 12px; page-break-inside: avoid; }
+    .sub-titulo { font-size: 10pt; margin-bottom: 6px; }
+    .actividades li { font-size: 9.5pt; margin-bottom: 3px; line-height: 1.45; }
+    .donde-texto { font-size: 9pt; margin-bottom: 6px; }
+
+    /* Enlaces de universidades — URL pequeña debajo del nombre */
+    .links-conv { gap: 5px; }
+    .link-conv {
+      padding: 7px 11px;
+      background: #f6f7f1;
+      border: 1px solid #e0e2d8;
+      border-radius: 6px;
+      color: #185FA5;
+      font-size: 9.5pt;
+      display: block;
+      text-decoration: none;
+    }
+    .link-conv > span:first-child,
+    .link-conv .flecha { display: none; }
+    .link-conv .nombre-u { font-weight: 600; display: block; }
+    .link-conv::after {
+      content: attr(href);
+      display: block;
+      font-size: 8pt;
+      color: #777;
+      word-break: break-all;
+      margin-top: 2px;
+      font-weight: normal;
+    }
+
+    /* Caja TSU compacta */
+    .tsu-caja {
+      background: #fff8ed;
+      border: 1px solid #f0d9b0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      page-break-inside: avoid;
+    }
+    .tsu-caja .tsu-tit { font-size: 9.5pt; margin-bottom: 4px; }
+    .tsu-caja p { font-size: 9pt; line-height: 1.5; }
+
     a { color: #185FA5; }
-    .confeti-cont { display: none !important; }
   }
 
   /* Confeti de celebración al ver resultados */
@@ -1000,6 +1093,7 @@ function mostrarResultado() {
   html += bloqueCarrera(top2[0], 1);
   html += bloqueCarrera(top2[1], 2);
 
+  html += '<div class="seccion-resto">';
   html += '<div class="seccion-titulo">El resto del panorama</div>';
   resto.forEach(function (key) {
     const c = carreras[key];
@@ -1013,6 +1107,7 @@ function mostrarResultado() {
 
   html += '<div class="aviso-links">';
   html += 'Nota sobre los enlaces: llevan a las páginas oficiales de admisión de cada institución. Las convocatorias se publican en fechas específicas cada año, así que si el enlace no muestra una convocatoria abierta, vuelve a revisar más adelante o busca la sección de "Aspirantes" o "Nuevo ingreso" del sitio.';
+  html += '</div>';
   html += '</div>';
 
   html += '<div class="pie"><button class="btn-secundario" id="btn-imprimir">&#128196; Imprimir / Guardar PDF</button> <button class="btn-secundario" id="btn-repetir">&#8635; Repetir test</button></div>';
