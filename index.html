@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Vocacional · Carreras del campo y la tierra</title>
+<style>
+  :root {
+    --verde: #3B6D11;
+    --verde-claro: #EAF3DE;
+    --verde-medio: #639922;
+    --verde-suave: #C0DD97;
+    --tierra: #712B13;
+    --azul: #185FA5;
+    --texto: #1f2417;
+    --texto-suave: #5a6150;
+    --texto-tenue: #8a9080;
+    --borde: #e0e2d8;
+    --fondo: #ffffff;
+    --fondo-suave: #f6f7f1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--fondo-suave);
+    color: var(--texto);
+    line-height: 1.6;
+    padding: 24px 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .contenedor { max-width: 660px; margin: 0 auto; }
+  .tarjeta {
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--verde);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .subtitulo { font-size: 15px; color: var(--texto-suave); margin-bottom: 6px; }
+  .nota { font-size: 13px; color: var(--texto-tenue); margin-bottom: 22px; }
+  .bloques-info {
+    background: var(--fondo-suave);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: var(--texto-suave);
+  }
+  .bloques-info strong { color: var(--texto); font-weight: 600; }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s ease;
+  }
+  .btn-principal {
+    background: var(--verde);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 12px;
+  }
+  .btn-principal:hover { background: #2f5a0d; }
+  .btn-principal:active { transform: scale(0.98); }
+  .btn-secundario {
+    background: var(--fondo);
+    color: var(--texto-suave);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+  }
+  .btn-secundario:hover { background: var(--fondo-suave); border-color: var(--texto-tenue); }
+  .progreso-fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .progreso-pista {
+    flex: 1;
+    height: 8px;
+    background: var(--borde);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progreso-barra {
+    height: 100%;
+    width: 0%;
+    background: var(--verde-medio);
+    transition: width 0.3s ease;
+    border-radius: 4px;
+  }
+  .progreso-texto {
+    font-size: 13px;
+    color: var(--texto-suave);
+    min-width: 48px;
+    font-weight: 500;
+  }
+  .bloque-actual {
+    font-size: 12px;
+    color: var(--texto-tenue);
+    margin-bottom: 22px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .pregunta {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 20px;
+  }
+  .opciones { display: flex; flex-direction: column; gap: 10px; }
+  .opcion {
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 15px;
+    text-align: left;
+    padding: 15px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--borde);
+    line-height: 1.5;
+  }
+  .opcion:hover { border-color: var(--verde-medio); background: var(--verde-claro); }
+  .opcion.elegida { border-color: var(--verde); background: var(--verde-claro); }
+  .controles { margin-top: 22px; display: flex; gap: 10px; }
+
+  /* resultados */
+  .res-intro {
+    background: var(--verde-claro);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .res-intro h2 { font-size: 20px; color: var(--verde); margin-bottom: 6px; }
+  .res-intro p { font-size: 14px; color: var(--texto-suave); }
+
+  /* grafico comparativo */
+  .grafico {
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 22px;
+  }
+  .grafico-titulo {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto-tenue);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 18px;
+  }
+  .barra-item { margin-bottom: 14px; }
+  .barra-item:last-child { margin-bottom: 0; }
+  .barra-cabeza {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+  .barra-nombre { font-size: 13.5px; font-weight: 500; color: var(--texto); }
+  .barra-nombre .emoji { margin-right: 5px; }
+  .barra-valor { font-size: 13px; font-weight: 700; color: var(--texto-suave); }
+  .barra-pista {
+    height: 14px;
+    background: var(--fondo-suave);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .barra-relleno {
+    height: 100%;
+    border-radius: 7px;
+    transition: width 0.6s ease;
+  }
+  .barra-relleno.g1 { background: var(--verde); }
+  .barra-relleno.g2 { background: var(--verde-medio); }
+  .barra-relleno.resto { background: var(--verde-suave); }
+
+  .seccion-titulo {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto-tenue);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 24px 0 12px;
+  }
+  .carrera {
+    background: var(--fondo);
+    border: 1.5px solid var(--borde);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+  .carrera.uno { border: 2.5px solid var(--verde); }
+  .carrera.dos { border: 2.5px solid var(--verde-medio); }
+  .carrera-cabeza {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .carrera-icono { font-size: 30px; line-height: 1; }
+  .carrera-nombre { font-size: 18px; font-weight: 700; color: var(--texto); flex: 1; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .badge.uno { background: var(--verde); }
+  .badge.dos { background: var(--verde-medio); }
+  .carrera-frase {
+    font-size: 13px;
+    color: var(--texto-tenue);
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .carrera-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--texto);
+    margin-bottom: 16px;
+  }
+  .sub-bloque { margin-bottom: 16px; }
+  .sub-titulo {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--verde);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sub-titulo .ico { font-size: 15px; }
+  .actividades { list-style: none; }
+  .actividades li {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--texto-suave);
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .actividades li::before {
+    content: "›";
+    position: absolute;
+    left: 4px;
+    color: var(--verde-medio);
+    font-weight: 700;
+  }
+  .donde-texto {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--texto-suave);
+    margin-bottom: 10px;
+  }
+  .links-conv { display: flex; flex-direction: column; gap: 7px; }
+  .link-conv {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--azul);
+    text-decoration: none;
+    padding: 9px 12px;
+    background: var(--fondo-suave);
+    border-radius: 9px;
+    border: 1px solid var(--borde);
+    transition: all 0.15s ease;
+  }
+  .link-conv:hover { background: #eef4e3; border-color: var(--verde-suave); }
+  .link-conv .flecha { margin-left: auto; color: var(--texto-tenue); }
+  .link-conv .nombre-u { font-weight: 600; }
+
+  .tsu-caja {
+    background: #fff8ed;
+    border: 1px solid #f0d9b0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+  .tsu-caja .tsu-tit {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tierra);
+    margin-bottom: 5px;
+  }
+  .tsu-caja p {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #7a5a2e;
+  }
+
+  .otra-fila {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .otra-icono { font-size: 18px; }
+  .otra-nombre { font-size: 13.5px; flex: 1; color: var(--texto-suave); }
+  .otra-pct { font-size: 12px; font-weight: 700; color: var(--texto-tenue); }
+
+  .aviso-links {
+    font-size: 11.5px;
+    color: var(--texto-tenue);
+    line-height: 1.55;
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: var(--fondo-suave);
+    border-radius: 9px;
+  }
+  .pie { margin-top: 20px; text-align: center; }
+  .descargo {
+    font-size: 12px;
+    color: var(--texto-tenue);
+    text-align: center;
+    margin-top: 24px;
+    line-height: 1.6;
+  }
+  .oculto { display: none; }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <div id="intro" class="tarjeta">
+    <h1>¿Qué estudiar dentro del mundo del campo y la tierra?</h1>
+    <p class="subtitulo">20 preguntas para encontrar, con buena precisión, qué carrera del área agrícola y ambiental encaja mejor contigo. Elige siempre la opción con la que más te identifiques — no hay respuestas correctas.</p>
+    <p class="nota">Tarda unos 6 a 8 minutos · Resultados orientados a universidades de México</p>
+    <div class="bloques-info">
+      Al terminar verás un <strong>gráfico comparativo</strong> con tus 2 carreras de mayor afinidad, las <strong>actividades reales</strong> que harías en cada una, <strong>dónde estudiarlas</strong> y los <strong>enlaces oficiales</strong> para buscar la convocatoria.
+    </div>
+    <button class="btn-principal" id="btn-empezar">Empezar test</button>
+  </div>
+
+  <div id="quiz" class="tarjeta oculto">
+    <div class="progreso-fila">
+      <div class="progreso-pista"><div class="progreso-barra" id="barra"></div></div>
+      <span class="progreso-texto" id="contador">1 / 20</span>
+    </div>
+    <p class="bloque-actual" id="bloque-actual"></p>
+    <p class="pregunta" id="texto-pregunta"></p>
+    <div class="opciones" id="opciones"></div>
+    <div class="controles">
+      <button class="btn-secundario oculto" id="btn-atras">&larr; Anterior</button>
+    </div>
+  </div>
+
+  <div id="resultado" class="oculto"></div>
+
+  <p class="descargo">
+    Este test es una herramienta de orientación, no una prueba científica ni una decisión definitiva.
+    Sirve para ordenar ideas y descubrir hacia dónde te inclinas. El siguiente paso ideal es revisar los
+    planes de estudio reales de tu carrera favorita en 2 o 3 universidades, y platicar con alguien que ya
+    la estudie o la ejerza.
+  </p>
+
+</div>
+
+<script>
+const preguntas = [
+  {
+    b: "Entorno de trabajo",
+    q: "¿Dónde te imaginas trabajando la mayor parte del tiempo?",
+    opts: [
+      { t: "Al aire libre, en el campo o en parcelas", s: { agronomo: 2, forestal: 2, suelos: 1, riego: 1 } },
+      { t: "En un laboratorio con equipo y muestras", s: { biotec: 3, suelos: 1, ambiental: 1 } },
+      { t: "En oficina, coordinando proyectos y personas", s: { agronegocios: 3, ambiental: 1 } },
+      { t: "Una mezcla equilibrada de campo y oficina", s: { agronomo: 1, ambiental: 1, riego: 1, agronegocios: 1 } }
+    ]
+  },
+  {
+    b: "Entorno de trabajo",
+    q: "¿Qué tipo de lugar te resultaría más cómodo para trabajar a diario?",
+    opts: [
+      { t: "Zonas de cultivo: planicies, valles agrícolas", s: { agronomo: 2, riego: 2, suelos: 1 } },
+      { t: "Zonas naturales: bosques, montañas, áreas protegidas", s: { forestal: 3, ambiental: 1 } },
+      { t: "Espacios cerrados y controlados: laboratorio, invernadero", s: { biotec: 3, agronomo: 1 } },
+      { t: "Ciudad, oficinas, centros de distribución", s: { agronegocios: 3 } }
+    ]
+  },
+  {
+    b: "Entorno de trabajo",
+    q: "Imagina un día ideal de trabajo. ¿Cuál preferirías?",
+    opts: [
+      { t: "Recorrer terrenos, revisar cultivos, supervisar siembras", s: { agronomo: 3, riego: 1 } },
+      { t: "Tomar muestras en campo y analizarlas después con calma", s: { suelos: 2, ambiental: 2, biotec: 1 } },
+      { t: "Caminar el monte registrando árboles y fauna", s: { forestal: 3 } },
+      { t: "Reuniones, llamadas, cerrar un trato importante", s: { agronegocios: 3 } }
+    ]
+  },
+  {
+    b: "Intereses",
+    q: "De estos temas, ¿cuál te daría más curiosidad investigar a fondo?",
+    opts: [
+      { t: "Cómo lograr que un cultivo produzca más y mejor", s: { agronomo: 3, biotec: 1 } },
+      { t: "Cómo cuidar el suelo y el agua para que no se agoten", s: { suelos: 2, ambiental: 1, riego: 2 } },
+      { t: "Cómo vender y hacer rentable un producto del campo", s: { agronegocios: 3 } },
+      { t: "Cómo funcionan los ecosistemas y los bosques", s: { forestal: 3, ambiental: 1 } }
+    ]
+  },
+  {
+    b: "Intereses",
+    q: "Si tuvieras que leer un libro completo este fin de semana, ¿de qué preferirías que fuera?",
+    opts: [
+      { t: "Técnicas modernas de agricultura y nuevos cultivos", s: { agronomo: 3, biotec: 1 } },
+      { t: "Cambio climático y conservación de la naturaleza", s: { ambiental: 3, forestal: 1 } },
+      { t: "Genética, ADN y mejoramiento de especies", s: { biotec: 3 } },
+      { t: "Casos de empresas agrícolas exitosas", s: { agronegocios: 3 } }
+    ]
+  },
+  {
+    b: "Intereses",
+    q: "¿Cuál de estas noticias te llamaría más la atención al leerla?",
+    opts: [
+      { t: "Una nueva variedad de maíz resistente a la sequía", s: { biotec: 2, agronomo: 2 } },
+      { t: "Un distrito de riego que recuperó una zona seca", s: { riego: 3, suelos: 1 } },
+      { t: "Un bosque que se salvó de la tala con un plan de manejo", s: { forestal: 3, ambiental: 1 } },
+      { t: "Un grupo de productores que logró exportar a otro país", s: { agronegocios: 3 } }
+    ]
+  },
+  {
+    b: "Intereses",
+    q: "Te invitan a un congreso. ¿A qué conferencia entrarías primero?",
+    opts: [
+      { t: "Nuevos métodos de fertilización y manejo de cultivos", s: { agronomo: 3 } },
+      { t: "Tecnología para usar menos agua en el campo", s: { riego: 3, ambiental: 1 } },
+      { t: "Edición genética de plantas en el laboratorio", s: { biotec: 3 } },
+      { t: "Restauración de suelos degradados", s: { suelos: 3, ambiental: 1 } }
+    ]
+  },
+  {
+    b: "Tipo de problema",
+    q: "¿Qué tipo de problema disfrutarías más resolver?",
+    opts: [
+      { t: "Una plaga está dañando una cosecha — hay que actuar", s: { agronomo: 3, biotec: 1 } },
+      { t: "Una zona se está quedando sin agua para regar", s: { riego: 3, suelos: 1, ambiental: 1 } },
+      { t: "Un producto agrícola no encuentra mercado", s: { agronegocios: 3 } },
+      { t: "Un terreno fue contaminado y hay que recuperarlo", s: { ambiental: 3, suelos: 1 } }
+    ]
+  },
+  {
+    b: "Tipo de problema",
+    q: "Te dan a resolver un reto. ¿Cuál te emocionaría más aceptar?",
+    opts: [
+      { t: "Diseñar el sistema de riego de una parcela grande", s: { riego: 3, agronomo: 1 } },
+      { t: "Hacer un plan para reforestar una ladera erosionada", s: { forestal: 2, ambiental: 1, suelos: 1 } },
+      { t: "Crear en laboratorio una planta más resistente", s: { biotec: 3 } },
+      { t: "Armar el plan de negocio de una cooperativa agrícola", s: { agronegocios: 3 } }
+    ]
+  },
+  {
+    b: "Tipo de problema",
+    q: "Cuando algo sale mal en un proyecto, ¿cómo prefieres atacarlo?",
+    opts: [
+      { t: "Yendo directo al lugar a ver qué pasa con mis propias manos", s: { agronomo: 2, forestal: 2, riego: 1 } },
+      { t: "Analizando datos y muestras hasta hallar la causa exacta", s: { biotec: 2, suelos: 2, ambiental: 1 } },
+      { t: "Revisando números, costos y replanteando la estrategia", s: { agronegocios: 3 } },
+      { t: "Viendo el panorama completo y cómo todo se conecta", s: { ambiental: 2, agronegocios: 1, suelos: 1 } }
+    ]
+  },
+  {
+    b: "Forma de trabajar",
+    q: "¿Cómo prefieres que sea tu trabajo en el día a día?",
+    opts: [
+      { t: "Activo y físico, moviéndome bastante", s: { agronomo: 1, forestal: 3, riego: 1 } },
+      { t: "Detallista y preciso, paso a paso", s: { biotec: 3, suelos: 1 } },
+      { t: "Estratégico, viendo el panorama grande", s: { agronegocios: 3, ambiental: 1 } },
+      { t: "Variado, que no haya dos días iguales", s: { agronomo: 1, ambiental: 1, forestal: 1, riego: 1 } }
+    ]
+  },
+  {
+    b: "Forma de trabajar",
+    q: "¿Trabajas mejor solo o en equipo?",
+    opts: [
+      { t: "Solo o en grupos chicos, concentrado en lo técnico", s: { biotec: 2, suelos: 2 } },
+      { t: "En equipo, coordinando gente y tareas", s: { agronegocios: 2, ambiental: 1, agronomo: 1 } },
+      { t: "En campo con cuadrillas, dirigiendo el trabajo práctico", s: { agronomo: 2, forestal: 2, riego: 1 } },
+      { t: "Me adapto fácil a cualquiera de las dos", s: { agronomo: 1, ambiental: 1, riego: 1, agronegocios: 1 } }
+    ]
+  },
+  {
+    b: "Forma de trabajar",
+    q: "¿Qué te resulta más natural y se te da bien?",
+    opts: [
+      { t: "Lo manual y práctico: construir, manejar equipo, hacer", s: { agronomo: 2, riego: 2, forestal: 1 } },
+      { t: "Lo analítico: medir, calcular, interpretar resultados", s: { suelos: 2, biotec: 2, ambiental: 1 } },
+      { t: "Lo organizativo: planear, administrar, negociar", s: { agronegocios: 3 } },
+      { t: "Lo creativo: proponer ideas y soluciones nuevas", s: { biotec: 2, ambiental: 1, riego: 1 } }
+    ]
+  },
+  {
+    b: "Forma de trabajar",
+    q: "¿Cuánto te gusta el esfuerzo físico en el trabajo?",
+    opts: [
+      { t: "Mucho — quiero un trabajo activo, no de escritorio", s: { forestal: 3, agronomo: 1, riego: 1 } },
+      { t: "Algo — un equilibrio entre moverme y estar sentado", s: { agronomo: 2, suelos: 1, riego: 1 } },
+      { t: "Poco — prefiero trabajo de análisis o de oficina", s: { biotec: 2, agronegocios: 2, ambiental: 1 } },
+      { t: "Me da igual, lo importante es que me guste el tema", s: { agronomo: 1, ambiental: 1, suelos: 1, agronegocios: 1 } }
+    ]
+  },
+  {
+    b: "Materias y herramientas",
+    q: "¿Qué materia se te haría más interesante en la carrera?",
+    opts: [
+      { t: "Botánica, fisiología de las plantas, cultivos", s: { agronomo: 3, biotec: 1 } },
+      { t: "Química, biología molecular, genética", s: { biotec: 3 } },
+      { t: "Geología, física de suelos, hidrología", s: { suelos: 3, riego: 1 } },
+      { t: "Economía, administración, mercadotecnia", s: { agronegocios: 3 } }
+    ]
+  },
+  {
+    b: "Materias y herramientas",
+    q: "¿Con qué herramienta te verías trabajando más a gusto?",
+    opts: [
+      { t: "Maquinaria agrícola, tractores, equipo de campo", s: { agronomo: 2, riego: 2 } },
+      { t: "Microscopio, probetas, análisis genético", s: { biotec: 3 } },
+      { t: "Mapas, sensores, datos de suelo y clima", s: { suelos: 2, ambiental: 2, riego: 1 } },
+      { t: "Hojas de cálculo, planes de negocio, presupuestos", s: { agronegocios: 3 } }
+    ]
+  },
+  {
+    b: "Materias y herramientas",
+    q: "Si pudieras dominar una habilidad para tu trabajo, ¿cuál elegirías?",
+    opts: [
+      { t: "Diagnosticar y curar problemas de cualquier cultivo", s: { agronomo: 3, biotec: 1 } },
+      { t: "Diseñar sistemas que aprovechen el agua al máximo", s: { riego: 3 } },
+      { t: "Leer un terreno y saber exactamente qué necesita", s: { suelos: 3, agronomo: 1 } },
+      { t: "Convertir un proyecto del campo en un negocio rentable", s: { agronegocios: 3 } }
+    ]
+  },
+  {
+    b: "Motivación",
+    q: "Si pudieras lograr un impacto, ¿cuál te llenaría más?",
+    opts: [
+      { t: "Que más gente tenga acceso a alimentos de calidad", s: { agronomo: 3, biotec: 1 } },
+      { t: "Que la naturaleza y los recursos se conserven a futuro", s: { ambiental: 3, forestal: 1, suelos: 1 } },
+      { t: "Que los productores del campo ganen mejor y prosperen", s: { agronegocios: 3 } },
+      { t: "Crear soluciones nuevas que aún no existen", s: { biotec: 3, riego: 1 } }
+    ]
+  },
+  {
+    b: "Motivación",
+    q: "¿Qué frase describe mejor lo que buscas en tu futura carrera?",
+    opts: [
+      { t: "Quiero ver resultados concretos en el campo, con mis manos", s: { agronomo: 2, forestal: 2, riego: 1 } },
+      { t: "Quiero proteger algo más grande que yo: el planeta", s: { ambiental: 3, forestal: 1 } },
+      { t: "Quiero entender la ciencia profunda detrás de la vida", s: { biotec: 3, suelos: 1 } },
+      { t: "Quiero crecer, emprender y generar prosperidad", s: { agronegocios: 3 } }
+    ]
+  },
+  {
+    b: "Cómo te describes",
+    q: "Si tus amigos te describieran, ¿qué dirían de ti?",
+    opts: [
+      { t: "Que soy práctico, trabajador y no le saco al esfuerzo físico", s: { agronomo: 2, forestal: 2, riego: 1 } },
+      { t: "Que soy curioso, observador y muy detallista", s: { biotec: 2, suelos: 2, ambiental: 1 } },
+      { t: "Que soy organizado, líder y bueno con la gente", s: { agronegocios: 3, agronomo: 1 } },
+      { t: "Que me importa el medio ambiente y pienso a largo plazo", s: { ambiental: 3, forestal: 1 } }
+    ]
+  }
+];
+
+const carreras = {
+  agronomo: {
+    nombre: "Ingeniería Agrónoma",
+    icono: "🌱",
+    frase: "Producir mejor: el corazón de la agricultura.",
+    desc: "Es la opción más directa si lo que te late es la agricultura en sí. Aprendes a sembrar, cuidar y cosechar mejor, manejar suelos, combatir plagas y elevar la producción. Mucho trabajo de campo combinado con técnica.",
+    actividades: [
+      "Recorrer parcelas y diagnosticar el estado de los cultivos",
+      "Diseñar planes de siembra, fertilización y control de plagas",
+      "Supervisar cuadrillas y maquinaria agrícola en campo",
+      "Asesorar a productores para mejorar su rendimiento",
+      "Hacer experimentos con variedades y técnicas nuevas"
+    ],
+    universidades: [
+      { u: "Universidad Autónoma Chapingo", url: "https://aspirantes.chapingo.mx/" },
+      { u: "UNAM (FES Cuautitlán)", url: "https://www.dgae.unam.mx/admision_licenciatura/" },
+      { u: "Tecnológicos del campo (TecNM)", url: "https://www.tecnm.mx/?vista=Admision" }
+    ],
+    tsu: "Puedes empezar con un TSU en Agricultura Sustentable y Protegida o en Procesos Agroindustriales (2 años) en una Universidad Tecnológica, y después continuar a la ingeniería completa."
+  },
+  agronegocios: {
+    nombre: "Agronegocios / Administración Agropecuaria",
+    icono: "📈",
+    frase: "El campo visto como negocio rentable.",
+    desc: "Para quien le gusta la tierra pero también los números, la estrategia y la gestión. Aprendes a hacer rentable, comercializar y exportar productos agrícolas, y a dirigir empresas del sector.",
+    actividades: [
+      "Elaborar planes de negocio para proyectos agrícolas",
+      "Analizar costos, precios y mercados de productos del campo",
+      "Gestionar la comercialización y exportación de cosechas",
+      "Coordinar cooperativas y empresas agropecuarias",
+      "Buscar financiamiento y apoyos para productores"
+    ],
+    universidades: [
+      { u: "Universidad Autónoma Chapingo", url: "https://aspirantes.chapingo.mx/" },
+      { u: "Tec de Monterrey", url: "https://tec.mx/es/admisiones" },
+      { u: "Tecnológicos (TecNM)", url: "https://www.tecnm.mx/?vista=Admision" }
+    ],
+    tsu: "Existe el TSU en Desarrollo de Negocios área Agropecuaria (2 años) en Universidades Tecnológicas, que después puedes continuar a la licenciatura en Agronegocios."
+  },
+  ambiental: {
+    nombre: "Ciencias / Ingeniería Ambiental",
+    icono: "🍃",
+    frase: "Producir sin agotar el planeta.",
+    desc: "Ideal si te importa el impacto ecológico y el futuro. Aprendes a cuidar, conservar y recuperar los recursos naturales, evaluar el impacto ambiental de proyectos y diseñar soluciones sostenibles.",
+    actividades: [
+      "Evaluar el impacto ambiental de obras y proyectos",
+      "Diseñar planes de manejo de residuos y recursos naturales",
+      "Monitorear calidad de agua, aire y suelo",
+      "Proponer soluciones para recuperar zonas dañadas",
+      "Asesorar a empresas y gobiernos en sostenibilidad"
+    ],
+    universidades: [
+      { u: "UNAM", url: "https://www.dgae.unam.mx/admision_licenciatura/" },
+      { u: "IPN", url: "https://admision.ipn.mx/" },
+      { u: "Tecnológicos (TecNM)", url: "https://www.tecnm.mx/?vista=Admision" }
+    ],
+    tsu: "Hay TSU en áreas ambientales y de gestión de recursos naturales (2 años) en varias Universidades Tecnológicas, con opción de continuar a ingeniería."
+  },
+  suelos: {
+    nombre: "Ingeniería en Suelos / Edafología",
+    icono: "⛰️",
+    frase: "Entender la tierra para cuidarla.",
+    desc: "Muy técnico y especializado: estudias el recurso 'tierra' en sí mismo — su composición, fertilidad, conservación y uso. Es la base científica sobre la que se sostiene toda la agricultura.",
+    actividades: [
+      "Tomar y analizar muestras de suelo en laboratorio",
+      "Hacer mapas de tipos de suelo y su capacidad de uso",
+      "Diagnosticar erosión, salinidad y degradación de terrenos",
+      "Recomendar prácticas de conservación y recuperación",
+      "Apoyar proyectos agrícolas con estudios de suelo"
+    ],
+    universidades: [
+      { u: "Universidad Autónoma Chapingo", url: "https://aspirantes.chapingo.mx/" },
+      { u: "Colegio de Postgraduados", url: "https://www.colpos.mx/" },
+      { u: "UAAAN (Saltillo)", url: "https://www.uaaan.edu.mx/" }
+    ],
+    tsu: "No es tan común como TSU directo, pero puedes entrar vía un TSU agrícola general y especializarte después en suelos en la ingeniería."
+  },
+  riego: {
+    nombre: "Ingeniería en Riego / Hidroagrícola",
+    icono: "💧",
+    frase: "El agua: el recurso más crítico del campo.",
+    desc: "Mezcla campo, ingeniería y planeación. Te enfocas en cómo llevar y aprovechar el agua para la agricultura: sistemas de riego, distritos hidroagrícolas y manejo de cuencas. Un tema cada vez más urgente.",
+    actividades: [
+      "Diseñar sistemas de riego para parcelas y distritos",
+      "Calcular cuánta agua necesita cada cultivo",
+      "Supervisar la construcción de canales e infraestructura",
+      "Optimizar el uso del agua para desperdiciar lo menos posible",
+      "Manejar y planear el agua a nivel de cuenca"
+    ],
+    universidades: [
+      { u: "Universidad Autónoma Chapingo", url: "https://aspirantes.chapingo.mx/" },
+      { u: "IPN", url: "https://admision.ipn.mx/" },
+      { u: "Tecnológicos especializados (TecNM)", url: "https://www.tecnm.mx/?vista=Admision" }
+    ],
+    tsu: "Algunas Universidades Tecnológicas ofrecen TSU en áreas de agricultura e infraestructura agrícola que se pueden continuar hacia ingeniería en riego."
+  },
+  forestal: {
+    nombre: "Ingeniería Forestal",
+    icono: "🌲",
+    frase: "Los bosques: cuidarlos y aprovecharlos bien.",
+    desc: "Para quien le jala el monte más que la parcela. Aprendes a manejar, conservar y aprovechar de forma sostenible los bosques y recursos forestales. Mucho trabajo al aire libre en zonas naturales.",
+    actividades: [
+      "Hacer inventarios de árboles y recursos del bosque",
+      "Elaborar planes de manejo forestal sostenible",
+      "Prevenir y combatir incendios y plagas forestales",
+      "Diseñar y supervisar proyectos de reforestación",
+      "Trabajar con comunidades en aprovechamiento del bosque"
+    ],
+    universidades: [
+      { u: "Universidad Autónoma Chapingo", url: "https://aspirantes.chapingo.mx/" },
+      { u: "UANL / U. de Guadalajara", url: "https://www.tecnm.mx/?vista=Admision" },
+      { u: "UJED (Durango) y tecnológicos forestales", url: "https://www.tecnm.mx/?vista=Admision" }
+    ],
+    tsu: "Hay TSU en áreas forestales y de recursos naturales (2 años) en algunas Universidades Tecnológicas, con opción de continuar a ingeniería forestal."
+  },
+  biotec: {
+    nombre: "Biotecnología Agrícola",
+    icono: "🧪",
+    frase: "Ciencia de laboratorio aplicada al campo.",
+    desc: "Para quien le gusta lo científico y la innovación más que el campo abierto. Trabajas en laboratorio: mejoramiento genético de cultivos, resistencia a plagas y desarrollo de nuevas variedades.",
+    actividades: [
+      "Trabajar en laboratorio con cultivos y muestras genéticas",
+      "Desarrollar variedades de plantas más resistentes o productivas",
+      "Hacer cultivo de tejidos y propagación de plantas",
+      "Investigar soluciones biológicas contra plagas",
+      "Documentar experimentos y resultados de investigación"
+    ],
+    universidades: [
+      { u: "IPN (CINVESTAV)", url: "https://admision.ipn.mx/" },
+      { u: "UNAM", url: "https://www.dgae.unam.mx/admision_licenciatura/" },
+      { u: "Tec de Monterrey", url: "https://tec.mx/es/admisiones" }
+    ],
+    tsu: "Existe el TSU en Agrobiotecnología (2 años) en varias Universidades Tecnológicas, que después puedes continuar hacia la ingeniería en biotecnología."
+  }
+};
+
+let actual = 0;
+const respuestas = new Array(preguntas.length).fill(null);
+
+const introEl = document.getElementById('intro');
+const quizEl = document.getElementById('quiz');
+const resultadoEl = document.getElementById('resultado');
+const textoPregunta = document.getElementById('texto-pregunta');
+const bloqueActual = document.getElementById('bloque-actual');
+const opcionesEl = document.getElementById('opciones');
+const barra = document.getElementById('barra');
+const contador = document.getElementById('contador');
+const btnAtras = document.getElementById('btn-atras');
+
+document.getElementById('btn-empezar').addEventListener('click', function () {
+  introEl.classList.add('oculto');
+  quizEl.classList.remove('oculto');
+  mostrarPregunta();
+});
+
+btnAtras.addEventListener('click', function () {
+  if (actual > 0) { actual--; mostrarPregunta(); }
+});
+
+function mostrarPregunta() {
+  const p = preguntas[actual];
+  textoPregunta.textContent = p.q;
+  bloqueActual.textContent = p.b;
+  barra.style.width = (actual / preguntas.length * 100) + '%';
+  contador.textContent = (actual + 1) + ' / ' + preguntas.length;
+  btnAtras.classList.toggle('oculto', actual === 0);
+  opcionesEl.innerHTML = '';
+  p.opts.forEach(function (opt, i) {
+    const btn = document.createElement('button');
+    btn.className = 'opcion' + (respuestas[actual] === i ? ' elegida' : '');
+    btn.textContent = opt.t;
+    btn.addEventListener('click', function () {
+      respuestas[actual] = i;
+      if (actual < preguntas.length - 1) {
+        actual++;
+        mostrarPregunta();
+      } else {
+        mostrarResultado();
+      }
+    });
+    opcionesEl.appendChild(btn);
+  });
+}
+
+function bloqueCarrera(key, posicion) {
+  const c = carreras[key];
+  const clase = posicion === 1 ? 'uno' : 'dos';
+  const etiqueta = posicion === 1 ? '1ª opción' : '2ª opción';
+  let h = '<div class="carrera ' + clase + '">';
+  h += '<div class="carrera-cabeza">';
+  h += '<span class="carrera-icono">' + c.icono + '</span>';
+  h += '<span class="carrera-nombre">' + c.nombre + '</span>';
+  h += '<span class="badge ' + clase + '">' + etiqueta + '</span>';
+  h += '</div>';
+  h += '<p class="carrera-frase">' + c.frase + '</p>';
+  h += '<p class="carrera-desc">' + c.desc + '</p>';
+
+  h += '<div class="sub-bloque">';
+  h += '<div class="sub-titulo"><span class="ico">&#9874;</span> Qué harías en esta carrera</div>';
+  h += '<ul class="actividades">';
+  c.actividades.forEach(function (a) { h += '<li>' + a + '</li>'; });
+  h += '</ul></div>';
+
+  h += '<div class="sub-bloque">';
+  h += '<div class="sub-titulo"><span class="ico">&#127979;</span> Dónde estudiarla y buscar la convocatoria</div>';
+  h += '<p class="donde-texto">Estos son los enlaces oficiales de admisión. Ahí se publica la convocatoria con fechas y requisitos:</p>';
+  h += '<div class="links-conv">';
+  c.universidades.forEach(function (univ) {
+    h += '<a class="link-conv" href="' + univ.url + '" target="_blank" rel="noopener">';
+    h += '<span>&#128279;</span><span class="nombre-u">' + univ.u + '</span>';
+    h += '<span class="flecha">&#8599;</span></a>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="tsu-caja">';
+  h += '<div class="tsu-tit">&#128161; Ruta alternativa: TSU (2 años)</div>';
+  h += '<p>' + c.tsu + '</p>';
+  h += '</div>';
+
+  h += '</div>';
+  return h;
+}
+
+function mostrarResultado() {
+  const puntajes = {};
+  Object.keys(carreras).forEach(function (k) { puntajes[k] = 0; });
+  respuestas.forEach(function (idx, qi) {
+    if (idx === null) return;
+    const s = preguntas[qi].opts[idx].s;
+    Object.keys(s).forEach(function (k) { puntajes[k] += s[k]; });
+  });
+  const ordenadas = Object.keys(carreras).sort(function (a, b) { return puntajes[b] - puntajes[a]; });
+  const top2 = ordenadas.slice(0, 2);
+  const resto = ordenadas.slice(2);
+  const maxP = puntajes[ordenadas[0]] || 1;
+
+  quizEl.classList.add('oculto');
+  resultadoEl.classList.remove('oculto');
+
+  let html = '<div class="res-intro">';
+  html += '<h2>Resultados del test</h2>';
+  html += '<p>Con base en tus 20 respuestas, estas son tus 2 carreras de mayor afinidad. Abajo verás el gráfico comparativo completo, y de cada una de las dos: qué harías, dónde estudiarla y los enlaces a la convocatoria.</p>';
+  html += '</div>';
+
+  html += '<div class="grafico">';
+  html += '<div class="grafico-titulo">Gráfico comparativo · afinidad por carrera</div>';
+  ordenadas.forEach(function (key, idx) {
+    const c = carreras[key];
+    const pct = Math.round(puntajes[key] / maxP * 100);
+    let claseB = 'resto';
+    if (idx === 0) claseB = 'g1';
+    else if (idx === 1) claseB = 'g2';
+    html += '<div class="barra-item">';
+    html += '<div class="barra-cabeza">';
+    html += '<span class="barra-nombre"><span class="emoji">' + c.icono + '</span>' + c.nombre + '</span>';
+    html += '<span class="barra-valor">' + pct + '%</span>';
+    html += '</div>';
+    html += '<div class="barra-pista"><div class="barra-relleno ' + claseB + '" style="width:' + pct + '%"></div></div>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  html += '<div class="seccion-titulo">Tus 2 carreras con mayor afinidad</div>';
+  html += bloqueCarrera(top2[0], 1);
+  html += bloqueCarrera(top2[1], 2);
+
+  html += '<div class="seccion-titulo">El resto del panorama</div>';
+  resto.forEach(function (key) {
+    const c = carreras[key];
+    const pct = Math.round(puntajes[key] / maxP * 100);
+    html += '<div class="otra-fila">';
+    html += '<span class="otra-icono">' + c.icono + '</span>';
+    html += '<span class="otra-nombre">' + c.nombre + '</span>';
+    html += '<span class="otra-pct">' + pct + '%</span>';
+    html += '</div>';
+  });
+
+  html += '<div class="aviso-links">';
+  html += 'Nota sobre los enlaces: llevan a las páginas oficiales de admisión de cada institución. Las convocatorias se publican en fechas específicas cada año, así que si el enlace no muestra una convocatoria abierta, vuelve a revisar más adelante o busca la sección de "Aspirantes" o "Nuevo ingreso" del sitio.';
+  html += '</div>';
+
+  html += '<div class="pie"><button class="btn-secundario" id="btn-repetir">&#8635; Repetir test</button></div>';
+
+  resultadoEl.innerHTML = html;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  document.getElementById('btn-repetir').addEventListener('click', function () {
+    actual = 0;
+    for (let i = 0; i < respuestas.length; i++) respuestas[i] = null;
+    resultadoEl.classList.add('oculto');
+    resultadoEl.innerHTML = '';
+    quizEl.classList.remove('oculto');
+    mostrarPregunta();
+  });
+}
+</script>
+</body>
+</html>
