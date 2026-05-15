@@ -282,6 +282,126 @@
     gap: 6px;
   }
   .sub-titulo .ico { font-size: 15px; }
+  /* Banner de "continuar test" */
+  .banner {
+    background: var(--verde-claro);
+    border: 1px solid var(--verde-suave);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .banner-texto { font-size: 13.5px; color: var(--verde); font-weight: 500; flex: 1; min-width: 200px; }
+  .banner-botones { display: flex; gap: 8px; flex-wrap: wrap; }
+  .banner-btn {
+    font-family: inherit;
+    background: transparent;
+    border: 1px solid var(--verde);
+    color: var(--verde);
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.15s ease;
+  }
+  .banner-btn-primario { background: var(--verde); color: #fff; border-color: var(--verde); }
+  .banner-btn:hover { opacity: 0.85; }
+
+  /* Tabla comparativa top 2 */
+  .comparador {
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 22px;
+    overflow-x: auto;
+  }
+  .comp-titulo {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto-tenue);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+  }
+  .comp-tabla { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .comp-tabla th {
+    text-align: left;
+    padding: 10px 12px 12px;
+    font-weight: 700;
+    border-bottom: 2px solid var(--borde);
+    vertical-align: bottom;
+    line-height: 1.3;
+  }
+  .comp-tabla th.comp-uno { color: var(--verde); }
+  .comp-tabla th.comp-dos { color: var(--verde-medio); }
+  .comp-tabla .comp-icono { font-size: 18px; margin-right: 4px; vertical-align: -2px; }
+  .comp-tabla td { padding: 11px 12px; border-bottom: 1px solid var(--borde); vertical-align: top; line-height: 1.45; }
+  .comp-tabla tr:last-child td { border-bottom: none; }
+  .comp-tabla td.comp-criterio {
+    font-weight: 600;
+    color: var(--texto-suave);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    width: 28%;
+    white-space: nowrap;
+  }
+
+  /* Datos clave por carrera */
+  .datos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+    margin-bottom: 14px;
+  }
+  .dato {
+    background: var(--fondo-suave);
+    border-radius: 9px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+  }
+  .dato.dato-ancho { grid-column: span 2; }
+  .dato-label {
+    font-size: 10.5px;
+    color: var(--texto-tenue);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .dato-valor {
+    font-size: 13px;
+    color: var(--texto);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .materias-titulo {
+    font-size: 12.5px;
+    color: var(--texto-suave);
+    margin-bottom: 7px;
+    font-weight: 500;
+  }
+  .materias-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .chip {
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
   .actividades { list-style: none; }
   .actividades li {
     font-size: 13.5px;
@@ -399,9 +519,10 @@
        ignora @page (p.ej. opción "Sin márgenes" del diálogo) */
     .contenedor { max-width: 100%; padding: 0 6mm; margin: 0; }
 
-    /* Ocultar lo que no va al reporte (resto y aviso son redundantes con el gráfico) */
+    /* Ocultar lo que no va al reporte (resto y aviso son redundantes con el gráfico,
+       el comparador es redundante con los datos clave de cada carrera) */
     .cabecera, #intro, #quiz, .pie, .controles, .descargo,
-    .seccion-resto, .confeti-cont { display: none !important; }
+    .seccion-resto, .comparador, .banner, .confeti-cont { display: none !important; }
 
     /* Forzar colores en todos los elementos con fondo */
     *, *::before, *::after {
@@ -485,11 +606,20 @@
     .carrera-frase { font-size: 9.5pt; margin-bottom: 14px; }
     .carrera-desc { font-size: 10pt; margin-bottom: 16px; line-height: 1.6; }
 
-    .sub-bloque { margin-bottom: 16px; page-break-inside: avoid; }
-    .sub-titulo { font-size: 10pt; margin-bottom: 8px; }
+    .sub-bloque { margin-bottom: 14px; page-break-inside: avoid; }
+    .sub-titulo { font-size: 10pt; margin-bottom: 7px; }
     .actividades { padding-left: 4px; }
-    .actividades li { font-size: 9.5pt; margin-bottom: 5px; line-height: 1.55; padding-left: 18px; }
+    .actividades li { font-size: 9.5pt; margin-bottom: 4px; line-height: 1.5; padding-left: 18px; }
     .donde-texto { font-size: 9pt; margin-bottom: 8px; line-height: 1.5; }
+
+    /* Datos clave en PDF */
+    .datos-grid { gap: 6px 8px; margin-bottom: 10px; }
+    .dato { background: #f6f7f1; border-radius: 6px; padding: 7px 9px; }
+    .dato-label { font-size: 7.5pt; margin-bottom: 2px; }
+    .dato-valor { font-size: 9.5pt; line-height: 1.3; }
+    .materias-titulo { font-size: 9pt; margin-bottom: 5px; }
+    .materias-chips { gap: 4px; }
+    .chip { background: #EAF3DE !important; color: #3B6D11 !important; font-size: 8.5pt; padding: 2px 7px; border-radius: 10px; }
 
     /* Enlaces de universidades — URL pequeña debajo del nombre */
     .links-conv { gap: 7px; }
@@ -580,6 +710,14 @@
       <div class="marca-sub">Carreras del campo y la tierra · México</div>
     </div>
   </header>
+
+  <div id="banner-continuar" class="banner oculto">
+    <div class="banner-texto">Tienes un test sin terminar (<span id="banner-prog">0</span> de 20 respondidas).</div>
+    <div class="banner-botones">
+      <button class="banner-btn banner-btn-primario" id="btn-continuar">Continuar donde iba</button>
+      <button class="banner-btn" id="btn-borrar">Empezar de nuevo</button>
+    </div>
+  </div>
 
   <div id="intro" class="tarjeta">
     <h1>¿Qué estudiar dentro del mundo del campo y la tierra?</h1>
@@ -838,7 +976,15 @@ const carreras = {
       { u: "UNAM (FES Cuautitlán)", url: "https://www.dgae.unam.mx/admision_licenciatura/" },
       { u: "Tecnológicos del campo (TecNM)", url: "https://www.tecnm.mx/?vista=Admision" }
     ],
-    tsu: "Puedes empezar con un TSU en Agricultura Sustentable y Protegida o en Procesos Agroindustriales (2 años) en una Universidad Tecnológica, y después continuar a la ingeniería completa."
+    tsu: "Puedes empezar con un TSU en Agricultura Sustentable y Protegida o en Procesos Agroindustriales (2 años) en una Universidad Tecnológica, y después continuar a la ingeniería completa.",
+    datos: {
+      duracion: "4 a 5 años",
+      salario: "$13,000 – $22,000 al inicio",
+      demanda: "Alta en zonas agrícolas (Sinaloa, Sonora, Bajío, Jalisco)",
+      costoPublica: "Casi gratis",
+      costoPrivada: "$80k – $150k al año",
+      materias: ["Botánica y fisiología vegetal", "Edafología", "Fitomejoramiento", "Manejo integrado de plagas"]
+    }
   },
   agronegocios: {
     nombre: "Agronegocios / Administración Agropecuaria",
@@ -857,7 +1003,15 @@ const carreras = {
       { u: "Tec de Monterrey", url: "https://tec.mx/es/admisiones" },
       { u: "Tecnológicos (TecNM)", url: "https://www.tecnm.mx/?vista=Admision" }
     ],
-    tsu: "Existe el TSU en Desarrollo de Negocios área Agropecuaria (2 años) en Universidades Tecnológicas, que después puedes continuar a la licenciatura en Agronegocios."
+    tsu: "Existe el TSU en Desarrollo de Negocios área Agropecuaria (2 años) en Universidades Tecnológicas, que después puedes continuar a la licenciatura en Agronegocios.",
+    datos: {
+      duracion: "4 a 5 años",
+      salario: "$18,000 – $30,000 al inicio",
+      demanda: "Alta y creciente, sobre todo en agroexportación",
+      costoPublica: "Casi gratis",
+      costoPrivada: "$100k – $200k al año",
+      materias: ["Microeconomía agrícola", "Comercio internacional", "Administración de proyectos", "Mercadotecnia agroalimentaria"]
+    }
   },
   ambiental: {
     nombre: "Ciencias / Ingeniería Ambiental",
@@ -876,7 +1030,15 @@ const carreras = {
       { u: "IPN", url: "https://admision.ipn.mx/" },
       { u: "Tecnológicos (TecNM)", url: "https://www.tecnm.mx/?vista=Admision" }
     ],
-    tsu: "Hay TSU en áreas ambientales y de gestión de recursos naturales (2 años) en varias Universidades Tecnológicas, con opción de continuar a ingeniería."
+    tsu: "Hay TSU en áreas ambientales y de gestión de recursos naturales (2 años) en varias Universidades Tecnológicas, con opción de continuar a ingeniería.",
+    datos: {
+      duracion: "4 a 5 años",
+      salario: "$15,000 – $24,000 al inicio",
+      demanda: "Alta y creciente (regulación, ESG, consultoría)",
+      costoPublica: "Casi gratis",
+      costoPrivada: "$90k – $180k al año",
+      materias: ["Ecología", "Química ambiental", "Evaluación de impacto", "Gestión de recursos naturales"]
+    }
   },
   suelos: {
     nombre: "Ingeniería en Suelos / Edafología",
@@ -895,7 +1057,15 @@ const carreras = {
       { u: "Colegio de Postgraduados", url: "https://www.colpos.mx/" },
       { u: "UAAAN (Saltillo)", url: "https://www.uaaan.edu.mx/" }
     ],
-    tsu: "No es tan común como TSU directo, pero puedes entrar vía un TSU agrícola general y especializarte después en suelos en la ingeniería."
+    tsu: "No es tan común como TSU directo, pero puedes entrar vía un TSU agrícola general y especializarte después en suelos en la ingeniería.",
+    datos: {
+      duracion: "4 a 5 años",
+      salario: "$13,000 – $20,000 al inicio",
+      demanda: "Media — nicho técnico, mucha consultoría",
+      costoPublica: "Casi gratis",
+      costoPrivada: "$80k – $140k al año",
+      materias: ["Génesis y clasificación de suelos", "Física y química del suelo", "Hidrología", "Cartografía edafológica"]
+    }
   },
   riego: {
     nombre: "Ingeniería en Riego / Hidroagrícola",
@@ -914,7 +1084,15 @@ const carreras = {
       { u: "IPN", url: "https://admision.ipn.mx/" },
       { u: "Tecnológicos especializados (TecNM)", url: "https://www.tecnm.mx/?vista=Admision" }
     ],
-    tsu: "Algunas Universidades Tecnológicas ofrecen TSU en áreas de agricultura e infraestructura agrícola que se pueden continuar hacia ingeniería en riego."
+    tsu: "Algunas Universidades Tecnológicas ofrecen TSU en áreas de agricultura e infraestructura agrícola que se pueden continuar hacia ingeniería en riego.",
+    datos: {
+      duracion: "4 a 5 años",
+      salario: "$15,000 – $25,000 al inicio",
+      demanda: "Alta y creciente por escasez de agua",
+      costoPublica: "Casi gratis",
+      costoPrivada: "$90k – $160k al año",
+      materias: ["Hidráulica agrícola", "Diseño de sistemas de riego", "Hidrología", "Manejo de cuencas"]
+    }
   },
   forestal: {
     nombre: "Ingeniería Forestal",
@@ -933,7 +1111,15 @@ const carreras = {
       { u: "UANL / U. de Guadalajara", url: "https://www.tecnm.mx/?vista=Admision" },
       { u: "UJED (Durango) y tecnológicos forestales", url: "https://www.tecnm.mx/?vista=Admision" }
     ],
-    tsu: "Hay TSU en áreas forestales y de recursos naturales (2 años) en algunas Universidades Tecnológicas, con opción de continuar a ingeniería forestal."
+    tsu: "Hay TSU en áreas forestales y de recursos naturales (2 años) en algunas Universidades Tecnológicas, con opción de continuar a ingeniería forestal.",
+    datos: {
+      duracion: "4 a 5 años",
+      salario: "$13,000 – $20,000 al inicio",
+      demanda: "Media — Conafor, consultoría, comunidades",
+      costoPublica: "Casi gratis",
+      costoPrivada: "$80k – $140k al año",
+      materias: ["Dasonomía", "Manejo forestal sostenible", "Sistemas de información geográfica", "Conservación de fauna silvestre"]
+    }
   },
   biotec: {
     nombre: "Biotecnología Agrícola",
@@ -952,12 +1138,83 @@ const carreras = {
       { u: "UNAM", url: "https://www.dgae.unam.mx/admision_licenciatura/" },
       { u: "Tec de Monterrey", url: "https://tec.mx/es/admisiones" }
     ],
-    tsu: "Existe el TSU en Agrobiotecnología (2 años) en varias Universidades Tecnológicas, que después puedes continuar hacia la ingeniería en biotecnología."
+    tsu: "Existe el TSU en Agrobiotecnología (2 años) en varias Universidades Tecnológicas, que después puedes continuar hacia la ingeniería en biotecnología.",
+    datos: {
+      duracion: "4 a 5 años",
+      salario: "$16,000 – $28,000 al inicio",
+      demanda: "Alta en industria, investigación y agroindustria",
+      costoPublica: "Casi gratis",
+      costoPrivada: "$110k – $220k al año",
+      materias: ["Bioquímica y biología molecular", "Cultivo de tejidos vegetales", "Ingeniería genética", "Bioinformática"]
+    }
   }
 };
 
 let actual = 0;
 const respuestas = new Array(preguntas.length).fill(null);
+let viniendoDeURL = false;
+
+function codificarRespuestas(arr) {
+  return arr.map(function (r) { return r === null ? 'x' : String(r); }).join('');
+}
+function decodificarRespuestas(str) {
+  if (!str || str.length !== preguntas.length) return null;
+  const arr = [];
+  for (let i = 0; i < str.length; i++) {
+    const n = parseInt(str[i], 10);
+    if (isNaN(n) || n < 0 || n > 3) return null;
+    arr.push(n);
+  }
+  return arr;
+}
+function linkCompartir() {
+  return location.origin + location.pathname + '#r=' + codificarRespuestas(respuestas);
+}
+function copiarLink(btn) {
+  const link = linkCompartir();
+  const restaurar = function () {
+    btn.innerHTML = btn.dataset.original || btn.innerHTML;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(function () {
+      btn.dataset.original = btn.dataset.original || btn.innerHTML;
+      btn.innerHTML = '&#10003; ¡Link copiado!';
+      setTimeout(restaurar, 2000);
+    }).catch(function () { window.prompt('Copia el link:', link); });
+  } else {
+    window.prompt('Copia el link:', link);
+  }
+}
+function intentarDesdeURL() {
+  if (!location.hash || location.hash.indexOf('#r=') !== 0) return false;
+  const arr = decodificarRespuestas(location.hash.substring(3));
+  if (!arr) return false;
+  for (let i = 0; i < arr.length; i++) respuestas[i] = arr[i];
+  viniendoDeURL = true;
+  return true;
+}
+
+const STORAGE_KEY = 'test-agro-progreso';
+function guardarProgreso() {
+  if (viniendoDeURL) return;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ respuestas: respuestas, actual: actual, ts: Date.now() }));
+  } catch (e) {}
+}
+function borrarProgreso() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+}
+function leerProgreso() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.respuestas) || data.respuestas.length !== preguntas.length) return null;
+    const contestadas = data.respuestas.filter(function (r) { return r !== null; }).length;
+    if (contestadas === 0) return null;
+    return data;
+  } catch (e) { return null; }
+}
 
 const introEl = document.getElementById('intro');
 const quizEl = document.getElementById('quiz');
@@ -970,14 +1227,48 @@ const contador = document.getElementById('contador');
 const btnAtras = document.getElementById('btn-atras');
 
 document.getElementById('btn-empezar').addEventListener('click', function () {
+  borrarProgreso();
+  for (let i = 0; i < respuestas.length; i++) respuestas[i] = null;
+  actual = 0;
+  document.getElementById('banner-continuar').classList.add('oculto');
   introEl.classList.add('oculto');
   quizEl.classList.remove('oculto');
   mostrarPregunta();
 });
 
 btnAtras.addEventListener('click', function () {
-  if (actual > 0) { actual--; mostrarPregunta(); }
+  if (actual > 0) { actual--; guardarProgreso(); mostrarPregunta(); }
 });
+
+// Bootstrap: URL compartida tiene prioridad; si no, ofrecer continuar progreso guardado
+if (intentarDesdeURL()) {
+  introEl.classList.add('oculto');
+  mostrarResultado();
+} else {
+  const prog = leerProgreso();
+  if (prog) {
+    const contestadas = prog.respuestas.filter(function (r) { return r !== null; }).length;
+    document.getElementById('banner-prog').textContent = contestadas;
+    const banner = document.getElementById('banner-continuar');
+    banner.classList.remove('oculto');
+    document.getElementById('btn-continuar').addEventListener('click', function () {
+      for (let i = 0; i < prog.respuestas.length; i++) respuestas[i] = prog.respuestas[i];
+      actual = Math.min(prog.actual || 0, preguntas.length - 1);
+      banner.classList.add('oculto');
+      introEl.classList.add('oculto');
+      if (respuestas.every(function (r) { return r !== null; })) {
+        mostrarResultado();
+      } else {
+        quizEl.classList.remove('oculto');
+        mostrarPregunta();
+      }
+    });
+    document.getElementById('btn-borrar').addEventListener('click', function () {
+      borrarProgreso();
+      banner.classList.add('oculto');
+    });
+  }
+}
 
 function mostrarPregunta() {
   const p = preguntas[actual];
@@ -995,13 +1286,39 @@ function mostrarPregunta() {
       respuestas[actual] = i;
       if (actual < preguntas.length - 1) {
         actual++;
+        guardarProgreso();
         mostrarPregunta();
       } else {
+        guardarProgreso();
         mostrarResultado();
       }
     });
     opcionesEl.appendChild(btn);
   });
+}
+
+function tablaComparativa(top2) {
+  const a = carreras[top2[0]];
+  const b = carreras[top2[1]];
+  const filas = [
+    ['Duración', a.datos.duracion, b.datos.duracion],
+    ['Salario al iniciar', a.datos.salario, b.datos.salario],
+    ['Demanda laboral', a.datos.demanda, b.datos.demanda],
+    ['Costo · pública', a.datos.costoPublica, b.datos.costoPublica],
+    ['Costo · privada', a.datos.costoPrivada, b.datos.costoPrivada]
+  ];
+  let h = '<div class="comparador">';
+  h += '<div class="comp-titulo">Comparativa rápida · 1ª vs 2ª opción</div>';
+  h += '<table class="comp-tabla"><thead><tr>';
+  h += '<th></th>';
+  h += '<th class="comp-uno"><span class="comp-icono">' + a.icono + '</span> ' + a.nombre + '</th>';
+  h += '<th class="comp-dos"><span class="comp-icono">' + b.icono + '</span> ' + b.nombre + '</th>';
+  h += '</tr></thead><tbody>';
+  filas.forEach(function (f) {
+    h += '<tr><td class="comp-criterio">' + f[0] + '</td><td>' + f[1] + '</td><td>' + f[2] + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
 }
 
 function bloqueCarrera(key, posicion) {
@@ -1016,6 +1333,21 @@ function bloqueCarrera(key, posicion) {
   h += '</div>';
   h += '<p class="carrera-frase">' + c.frase + '</p>';
   h += '<p class="carrera-desc">' + c.desc + '</p>';
+
+  h += '<div class="sub-bloque datos-clave">';
+  h += '<div class="sub-titulo"><span class="ico">&#128202;</span> Datos clave</div>';
+  h += '<div class="datos-grid">';
+  h += '<div class="dato"><span class="dato-label">Duración</span><span class="dato-valor">' + c.datos.duracion + '</span></div>';
+  h += '<div class="dato"><span class="dato-label">Salario al iniciar</span><span class="dato-valor">' + c.datos.salario + '</span></div>';
+  h += '<div class="dato dato-ancho"><span class="dato-label">Demanda laboral</span><span class="dato-valor">' + c.datos.demanda + '</span></div>';
+  h += '<div class="dato"><span class="dato-label">Costo · pública</span><span class="dato-valor">' + c.datos.costoPublica + '</span></div>';
+  h += '<div class="dato"><span class="dato-label">Costo · privada</span><span class="dato-valor">' + c.datos.costoPrivada + '</span></div>';
+  h += '</div>';
+  h += '<div class="materias-titulo">Materias clave que verías:</div>';
+  h += '<div class="materias-chips">';
+  c.datos.materias.forEach(function (m) { h += '<span class="chip">' + m + '</span>'; });
+  h += '</div>';
+  h += '</div>';
 
   h += '<div class="sub-bloque">';
   h += '<div class="sub-titulo"><span class="ico">&#9874;</span> Qué harías en esta carrera</div>';
@@ -1096,6 +1428,8 @@ function mostrarResultado() {
   });
   html += '</div>';
 
+  html += tablaComparativa(top2);
+
   html += '<div class="seccion-titulo">Tus 2 carreras con mayor afinidad</div>';
   html += bloqueCarrera(top2[0], 1);
   html += bloqueCarrera(top2[1], 2);
@@ -1117,22 +1451,37 @@ function mostrarResultado() {
   html += '</div>';
   html += '</div>';
 
-  html += '<div class="pie"><button class="btn-secundario" id="btn-imprimir">&#128196; Imprimir / Guardar PDF</button> <button class="btn-secundario" id="btn-repetir">&#8635; Repetir test</button></div>';
+  html += '<div class="pie">';
+  html += '<button class="btn-secundario" id="btn-imprimir">&#128196; Imprimir / Guardar PDF</button> ';
+  html += '<button class="btn-secundario" id="btn-copiar">&#128279; Copiar link de resultados</button> ';
+  html += '<button class="btn-secundario" id="btn-repetir">&#8635; Repetir test</button>';
+  html += '</div>';
 
   resultadoEl.innerHTML = html;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
   document.getElementById('btn-imprimir').addEventListener('click', function () { window.print(); });
+  document.getElementById('btn-copiar').addEventListener('click', function () { copiarLink(this); });
   document.getElementById('btn-repetir').addEventListener('click', function () {
     actual = 0;
     for (let i = 0; i < respuestas.length; i++) respuestas[i] = null;
+    borrarProgreso();
     resultadoEl.classList.add('oculto');
     resultadoEl.innerHTML = '';
-    quizEl.classList.remove('oculto');
-    mostrarPregunta();
+    if (viniendoDeURL) {
+      if (location.hash) history.replaceState(null, '', location.pathname);
+      viniendoDeURL = false;
+      introEl.classList.remove('oculto');
+      quizEl.classList.add('oculto');
+    } else {
+      quizEl.classList.remove('oculto');
+      mostrarPregunta();
+    }
   });
 
-  lanzarConfeti();
+  // El test ya está completo: ya no es "progreso pendiente"
+  borrarProgreso();
+  if (!viniendoDeURL) lanzarConfeti();
 }
 
 function lanzarConfeti() {
