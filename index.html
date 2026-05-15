@@ -384,7 +384,7 @@
   /* Cabecera del reporte: solo visible al imprimir */
   .reporte-meta { display: none; }
 
-  @page { size: A4; margin: 1.6cm 1.4cm; }
+  @page { size: A4; margin: 2cm; }
 
   @media print {
     body {
@@ -393,9 +393,11 @@
       margin: 0;
       font-size: 10.5pt;
       color: #000;
-      line-height: 1.5;
+      line-height: 1.6;
     }
-    .contenedor { max-width: 100%; padding: 0; margin: 0; }
+    /* padding lateral del contenedor: respaldo si el navegador
+       ignora @page (p.ej. opción "Sin márgenes" del diálogo) */
+    .contenedor { max-width: 100%; padding: 0 6mm; margin: 0; }
 
     /* Ocultar lo que no va al reporte (resto y aviso son redundantes con el gráfico) */
     .cabecera, #intro, #quiz, .pie, .controles, .descargo,
@@ -407,13 +409,16 @@
       print-color-adjust: exact !important;
     }
 
+    /* Evitar líneas huérfanas/viudas */
+    p, li, h1, h2, h3 { orphans: 3; widows: 3; }
+
     /* Encabezado del reporte (sustituye a la cabecera de pantalla) */
     .reporte-meta {
       display: block;
       font-size: 9.5pt;
       color: #444;
-      margin: 0 0 16px;
-      padding: 0 0 10px;
+      margin: 0 0 22px;
+      padding: 0 2mm 14px;
       border-bottom: 2px solid #3B6D11;
       overflow: hidden;
     }
@@ -421,7 +426,7 @@
       display: block;
       color: #3B6D11;
       font-size: 14pt;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       letter-spacing: -0.01em;
     }
     .reporte-meta .reporte-fecha { float: right; color: #777; font-size: 9pt; }
@@ -429,68 +434,70 @@
     /* Hoja 1: intro de resultados */
     .res-intro {
       background: #EAF3DE;
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin-bottom: 14px;
+      padding: 18px 22px;
+      border-radius: 10px;
+      margin-bottom: 18px;
       page-break-inside: avoid;
     }
-    .res-intro h2 { font-size: 14pt; margin-bottom: 4px; color: #3B6D11; }
-    .res-intro p { font-size: 9.5pt; line-height: 1.5; color: #444; }
+    .res-intro h2 { font-size: 14pt; margin-bottom: 6px; color: #3B6D11; }
+    .res-intro p { font-size: 9.5pt; line-height: 1.6; color: #444; }
 
     /* Hoja 1: gráfico comparativo */
     .grafico {
       background: #fff;
       border: 1px solid #d8dccd;
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
       page-break-inside: avoid;
       box-shadow: none !important;
     }
-    .grafico-titulo { font-size: 8.5pt; margin-bottom: 12px; }
-    .barra-item { margin-bottom: 9px; }
-    .barra-cabeza { margin-bottom: 3px; }
+    .grafico-titulo { font-size: 8.5pt; margin-bottom: 14px; }
+    .barra-item { margin-bottom: 11px; }
+    .barra-cabeza { margin-bottom: 5px; }
     .barra-nombre { font-size: 10pt; }
     .barra-valor { font-size: 9.5pt; }
     .barra-pista { height: 10px; }
 
     .seccion-titulo {
       font-size: 9pt;
-      margin: 6px 0 8px;
+      margin: 14px 0 10px;
       page-break-after: avoid;
     }
 
     /* Cada carrera top en su propia hoja (hojas 2 y 3) */
     .carrera.uno, .carrera.dos {
       page-break-before: always;
+      break-before: page;
       page-break-inside: avoid;
     }
     .carrera {
       border-width: 1.5px !important;
-      border-radius: 8px;
-      padding: 16px 18px;
-      margin: 0 0 12px;
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin: 0 0 16px;
       box-shadow: none !important;
     }
-    .carrera-cabeza { margin-bottom: 4px; gap: 10px; }
+    .carrera-cabeza { margin-bottom: 6px; gap: 12px; }
     .carrera-icono { font-size: 22pt; }
     .carrera-nombre { font-size: 13pt; }
-    .badge { font-size: 8.5pt; padding: 3px 8px; }
-    .carrera-frase { font-size: 9.5pt; margin-bottom: 10px; }
-    .carrera-desc { font-size: 10pt; margin-bottom: 12px; line-height: 1.5; }
+    .badge { font-size: 8.5pt; padding: 4px 10px; }
+    .carrera-frase { font-size: 9.5pt; margin-bottom: 14px; }
+    .carrera-desc { font-size: 10pt; margin-bottom: 16px; line-height: 1.6; }
 
-    .sub-bloque { margin-bottom: 12px; page-break-inside: avoid; }
-    .sub-titulo { font-size: 10pt; margin-bottom: 6px; }
-    .actividades li { font-size: 9.5pt; margin-bottom: 3px; line-height: 1.45; }
-    .donde-texto { font-size: 9pt; margin-bottom: 6px; }
+    .sub-bloque { margin-bottom: 16px; page-break-inside: avoid; }
+    .sub-titulo { font-size: 10pt; margin-bottom: 8px; }
+    .actividades { padding-left: 4px; }
+    .actividades li { font-size: 9.5pt; margin-bottom: 5px; line-height: 1.55; padding-left: 18px; }
+    .donde-texto { font-size: 9pt; margin-bottom: 8px; line-height: 1.5; }
 
     /* Enlaces de universidades — URL pequeña debajo del nombre */
-    .links-conv { gap: 5px; }
+    .links-conv { gap: 7px; }
     .link-conv {
-      padding: 7px 11px;
+      padding: 10px 14px;
       background: #f6f7f1;
       border: 1px solid #e0e2d8;
-      border-radius: 6px;
+      border-radius: 7px;
       color: #185FA5;
       font-size: 9.5pt;
       display: block;
@@ -505,21 +512,21 @@
       font-size: 8pt;
       color: #777;
       word-break: break-all;
-      margin-top: 2px;
+      margin-top: 3px;
       font-weight: normal;
     }
 
-    /* Caja TSU compacta */
+    /* Caja TSU */
     .tsu-caja {
       background: #fff8ed;
       border: 1px solid #f0d9b0;
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-top: 12px;
+      border-radius: 7px;
+      padding: 13px 16px;
+      margin-top: 14px;
       page-break-inside: avoid;
     }
-    .tsu-caja .tsu-tit { font-size: 9.5pt; margin-bottom: 4px; }
-    .tsu-caja p { font-size: 9pt; line-height: 1.5; }
+    .tsu-caja .tsu-tit { font-size: 9.5pt; margin-bottom: 5px; }
+    .tsu-caja p { font-size: 9pt; line-height: 1.55; }
 
     a { color: #185FA5; }
   }
