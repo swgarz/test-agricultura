@@ -380,6 +380,78 @@
     font-style: italic;
     margin-top: 12px;
   }
+
+  /* Cabecera del reporte: solo visible al imprimir */
+  .reporte-meta { display: none; }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11pt; color: #000; }
+    .contenedor { max-width: 100%; padding: 0; }
+    .cabecera { margin-bottom: 10px; padding: 0; }
+    .logo { width: 38px; height: 38px; filter: none; }
+    .marca { font-size: 13pt; }
+    .marca-sub { font-size: 9pt; }
+
+    /* Ocultar todo lo que no es el reporte */
+    #intro, #quiz, .pie, .controles, .descargo { display: none !important; }
+
+    /* Mostrar metadata del reporte */
+    .reporte-meta {
+      display: block;
+      font-size: 10pt;
+      color: #333;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ccc;
+    }
+    .reporte-meta strong { color: #000; }
+    .reporte-meta .reporte-fecha { float: right; color: #666; }
+
+    /* Preservar colores de barras y fondos */
+    .res-intro, .grafico, .carrera, .barra-pista, .barra-relleno,
+    .otra-fila, .tsu-caja, .link-conv, .badge, .aviso-links {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .grafico, .carrera, .tarjeta, .res-intro { box-shadow: none !important; }
+    .carrera, .grafico, .res-intro { page-break-inside: avoid; }
+    .seccion-titulo { page-break-after: avoid; }
+
+    /* Enlaces: mostrar URL al lado para que sirvan en papel */
+    .link-conv { padding: 6px 8px; }
+    .link-conv .flecha { display: none; }
+    .link-conv::after {
+      content: " — " attr(href);
+      font-size: 9pt;
+      color: #555;
+      word-break: break-all;
+      margin-left: 4px;
+    }
+    a { color: #185FA5; }
+    .confeti-cont { display: none !important; }
+  }
+
+  /* Confeti de celebración al ver resultados */
+  .confeti-cont {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+  .confeti {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    left: var(--x);
+    background: var(--c);
+    animation: confeti-caer var(--dur) cubic-bezier(.25,.7,.4,1) var(--delay) forwards;
+  }
+  @keyframes confeti-caer {
+    to { transform: translateY(110vh) rotate(720deg); }
+  }
 </style>
 </head>
 <body>
@@ -899,7 +971,9 @@ function mostrarResultado() {
   quizEl.classList.add('oculto');
   resultadoEl.classList.remove('oculto');
 
-  let html = '<div class="res-intro">';
+  const fecha = new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
+  let html = '<div class="reporte-meta"><strong>Reporte de Orientación Vocacional Agrícola</strong> · Realizado por Cinthia del Río<span class="reporte-fecha">' + fecha + '</span></div>';
+  html += '<div class="res-intro">';
   html += '<h2>Resultados del test</h2>';
   html += '<p>Con base en tus 20 respuestas, estas son tus 2 carreras de mayor afinidad. Abajo verás el gráfico comparativo completo, y de cada una de las dos: qué harías, dónde estudiarla y los enlaces a la convocatoria.</p>';
   html += '</div>';
@@ -941,11 +1015,12 @@ function mostrarResultado() {
   html += 'Nota sobre los enlaces: llevan a las páginas oficiales de admisión de cada institución. Las convocatorias se publican en fechas específicas cada año, así que si el enlace no muestra una convocatoria abierta, vuelve a revisar más adelante o busca la sección de "Aspirantes" o "Nuevo ingreso" del sitio.';
   html += '</div>';
 
-  html += '<div class="pie"><button class="btn-secundario" id="btn-repetir">&#8635; Repetir test</button></div>';
+  html += '<div class="pie"><button class="btn-secundario" id="btn-imprimir">&#128196; Imprimir / Guardar PDF</button> <button class="btn-secundario" id="btn-repetir">&#8635; Repetir test</button></div>';
 
   resultadoEl.innerHTML = html;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
+  document.getElementById('btn-imprimir').addEventListener('click', function () { window.print(); });
   document.getElementById('btn-repetir').addEventListener('click', function () {
     actual = 0;
     for (let i = 0; i < respuestas.length; i++) respuestas[i] = null;
@@ -954,6 +1029,25 @@ function mostrarResultado() {
     quizEl.classList.remove('oculto');
     mostrarPregunta();
   });
+
+  lanzarConfeti();
+}
+
+function lanzarConfeti() {
+  const colores = ['#3B6D11', '#639922', '#C0DD97', '#F4C430', '#185FA5', '#712B13'];
+  const cont = document.createElement('div');
+  cont.className = 'confeti-cont';
+  for (let i = 0; i < 90; i++) {
+    const p = document.createElement('span');
+    p.className = 'confeti';
+    p.style.setProperty('--x', Math.random() * 100 + 'vw');
+    p.style.setProperty('--c', colores[Math.floor(Math.random() * colores.length)]);
+    p.style.setProperty('--dur', (2.6 + Math.random() * 1.8) + 's');
+    p.style.setProperty('--delay', (Math.random() * 0.5) + 's');
+    cont.appendChild(p);
+  }
+  document.body.appendChild(cont);
+  setTimeout(function () { cont.remove(); }, 5500);
 }
 </script>
 </body>
